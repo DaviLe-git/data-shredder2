@@ -1,0 +1,114 @@
+/* Data Shredder — global stylesheet (light, clean, corporate blue). */
+
+$bg: #f3f4f6;
+$card: #ffffff;
+$ink: #111827;
+$muted: #6b7280;
+$primary: #2563eb;
+$edge: #e5e7eb;
+
+Screen {
+    background: $bg;
+    color: $ink;
+}
+
+TabbedContent { height: 1fr; }
+ContentSwitcher { height: 1fr; }
+TabPane { height: 1fr; }
+
+/* All four tab panes share this base class (type selectors match bases). */
+Pane {
+    padding: 1 1;
+    height: 1fr;
+}
+
+.card {
+    background: $card;
+    border: round $edge;
+    padding: 1 2;
+    margin: 0 1 1 1;
+    height: auto;
+}
+.row {
+    layout: horizontal;
+    height: auto;
+}
+.row > .card { width: 1fr; }
+.card-title { color: $primary; text-style: bold; }
+.card-sub { color: $muted; }
+.grow { width: 1fr; }
+.check-row {
+    layout: horizontal;
+    height: auto;
+    padding-bottom: 1;
+}
+.check-name { text-style: bold; }
+.risk-value { text-style: bold; }
+
+.stat {
+    background: $card;
+    border: round $edge;
+    padding: 1 1;
+    margin: 0 1 1 1;
+    width: 1fr;
+    height: auto;
+}
+.stat-label { color: $muted; text-style: bold; }
+.stat-value { text-style: bold; }
+
+#scan-log {
+    height: 14;
+    border: round $edge;
+    background: #fbfcfe;
+}
+#activity-log {
+    height: 8;
+    border: round $edge;
+    background: #fbfcfe;
+}
+#report-preview {
+    height: 12;
+    border: round $edge;
+    background: #fbfcfe;
+}
+
+#broker-table {
+    height: 1fr;
+    border: round $edge;
+    background: $card;
+}
+#scan-table {
+    height: auto;
+    max-height: 12;
+    border: round $edge;
+    background: $card;
+}
+
+Select { margin: 0 1 1 0; }
+
+/* --- first-run / edit-profile wizard (modal) --- */
+WizardScreen { align: center middle; }
+#wizard-card {
+    width: 88;
+    height: auto;
+    max-height: 92%;
+    overflow-y: auto;
+    background: $card;
+    border: round $primary;
+    padding: 1 2;
+}
+#wizard-title { text-style: bold; color: $primary; }
+#wizard-intro { color: $muted; margin: 0 0 1 0; }
+#wizard-buttons { margin-top: 1; }
+
+/* --- wipe confirmation (modal) --- */
+ConfirmScreen { align: center middle; }
+#confirm-card {
+    width: 64;
+    height: auto;
+    background: $card;
+    border: round #dc2626;
+    padding: 1 2;
+}
+#confirm-title { text-style: bold; color: #dc2626; }
+#confirm-message { margin: 0 0 1 0; color: $ink; }
